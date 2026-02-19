@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunray Hero Recreation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .font-display {
+            font-family: 'Inter Tight', sans-serif;
+        }
+
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Base animation classes */
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Staggered delays */
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+
+        /* Typography utilities */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+
+        /* Custom scrollbar for the mockup */
+        .mockup-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .mockup-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .mockup-scroll::-webkit-scrollbar-thumb {
+            background-color: #e5e5e5;
+            border-radius: 20px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up,
+            .animate-fade-in,
+            .animate-scale-in,
+            .animate-float {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-[#050505]">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-transparent transition-all duration-300 animate-fade-in delay-0">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Left: Logo -->
+            <div class="flex items-center gap-8">
+                <a href="#" class="flex-shrink-0">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="3" fill="#111"/>
+                        <path d="M16.4 6H14.6L9.8 14.6V6H7.6V18H9.4L14.2 9.4V18H16.4V6Z" fill="white"/>
+                    </svg>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-6 text-[15px] font-medium text-[#333]">
+                    <div class="group relative cursor-pointer flex items-center gap-1 hover:bg-gray-100 px-2 py-1 rounded transition-colors">
+                        Direct Energy
+                        <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="group relative cursor-pointer flex items-center gap-1 hover:bg-gray-100 px-2 py-1 rounded transition-colors">
+                        Autonomous Systems
+                        <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="group relative cursor-pointer flex items-center gap-1 hover:bg-gray-100 px-2 py-1 rounded transition-colors">
+                        Defense Network
+                        <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <a href="#" class="hover:bg-gray-100 px-2 py-1 rounded transition-colors">Command Center</a>
+                    <a href="#" class="hover:bg-gray-100 px-2 py-1 rounded transition-colors">Operations</a>
+                    <a href="#" class="hover:bg-gray-100 px-2 py-1 rounded transition-colors">Impact Analysis</a>
+                </div>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden sm:block text-[15px] font-medium hover:bg-gray-100 px-3 py-1.5 rounded transition-colors">HQ Access</a>
+                <a href="#" class="bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-[14px] font-medium px-4 py-2 rounded-[4px] transition-colors">Request a tactical brief</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative pt-16 pb-24 overflow-hidden">
+        
+        <!-- Background Decorative Dashed Line -->
+        <div class="absolute top-0 left-0 w-full h-[600px] -z-10 overflow-hidden pointer-events-none animate-fade-in delay-200">
+            <svg class="absolute w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 600">
+                <path d="M-100,300 C200,320 400,350 720,150" stroke="#E5E5E5" stroke-width="3" stroke-dasharray="12 12" fill="none" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center relative z-10">
+            
+            <!-- Paper Plane Icon -->
+            <div class="mb-6 animate-fade-in-up delay-100">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform rotate-[-10deg]">
+                    <path d="M85 15L15 45L35 55L85 15Z" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M35 55L45 85L55 65" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M55 65L85 15" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05] text-balance max-w-5xl mb-6 text-[#111] animate-fade-in-up delay-200">
+                Autonomous drone defense <br class="hidden md:block" /> at the speed of light
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-xl md:text-[22px] leading-relaxed text-[#475569] text-pretty max-w-3xl mb-10 animate-fade-in-up delay-300">
+                Sunray delivers autonomous drone defense via direct-energy lasers with near-zero cost per engagement.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="relative animate-fade-in-up delay-400">
+                <a href="#" class="inline-block bg-[#0066CC] hover:bg-[#0055AA] text-white text-lg font-medium px-6 py-3 rounded-[6px] transition-all transform hover:scale-105 shadow-sm">
+                    Get Sunray Mail free
+                </a>
+
+                <!-- Floating Pill: Neutralize drone swarms -->
+                <div class="absolute -right-[180px] top-1/2 -translate-y-1/2 hidden lg:flex items-center bg-[#F7F7F5] border border-gray-200 rounded-full px-4 py-2 shadow-sm animate-float delay-500">
+                    <span class="text-sm font-medium text-gray-800">Organize recruiting candidates</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI Mockup Section -->
+        <div class="mt-16 max-w-[1100px] mx-auto px-4 relative animate-scale-in delay-500">
+            
+            <!-- Floating Magic Button (Top Right of UI) -->
+            <div class="absolute -top-6 right-12 z-30 animate-float delay-700">
+                <div class="bg-white rounded-full w-14 h-14 flex items-center justify-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-100 cursor-pointer hover:scale-105 transition-transform">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4V20M4 12H20" stroke="none" /> <!-- Spacer -->
+                        <path d="M9.5 14.5L4.5 19.5" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M14.5 9.5L19.5 4.5" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 16C16 16 14 13 12 13C10 13 8 16 8 16" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="12" cy="8" r="1.5" fill="#111"/>
+                        <path d="M12 4C12 4 14 7 16 7C18 7 20 4 20 4" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 20C4 20 7 18 7 16C7 14 4 12 4 12" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- Simple sparkle icon replacement -->
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="absolute">
+                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M18 18L19 21L22 22L19 23L18 26L17 23L14 22L17 21L18 18Z" fill="#111" transform="scale(0.4) translate(10, 10)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- The Mockup Window -->
+            <div class="bg-white rounded-xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] border border-gray-200 overflow-hidden flex h-[600px] md:h-[700px]">
+                
+                <!-- Sidebar -->
+                <div class="w-[240px] bg-[#F7F7F5] flex-shrink-0 flex flex-col border-r border-gray-200 hidden md:flex">
+                    <!-- User Profile -->
+                    <div class="p-3 flex items-center justify-between group cursor-pointer hover:bg-gray-200/50 m-2 rounded-md transition-colors">
+                        <div class="flex items-center gap-2">
+                            <img src="https://placehold.co/40x40" alt="User" class="w-6 h-6 rounded-full grayscale opacity-80">
+                            <span class="text-sm font-medium text-gray-700">Doru</span>
+                        </div>
+                        <svg class="w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="px-4 mb-4">
+                        <div class="flex items-center gap-2 text-gray-500 text-sm py-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            <span>Search</span>
+                        </div>
+                    </div>
+
+                    <!-- Sectors Section -->
+                    <div class="flex-1 overflow-y-auto mockup-scroll px-2">
+                        <div class="text-xs font-medium text-gray-500 px-2 mb-1">Views</div>
+                        
+                        <div class="flex items-center gap-2 px-2 py-1.5 bg-[#EBEBEA] rounded-md text-sm text-gray-800 font-medium cursor-pointer mb-0.5">
+                            <div class="w-4 h-4 rounded bg-red-100 flex items-center justify-center text-[#0ea5e9] text-[10px]">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </div>
+                            Threat Matrix
+                        </div>
+                        
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-orange-400">📅</span>
+                            Active Nodes
+                        </div>
+                        
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-purple-400">💼</span>
+                            Active
+                        </div>
+
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-pink-400">❤️</span>
+                            Ballistics
+                        </div>
+
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-blue-400">✈️</span>
+                            Logistics
+                        </div>
+
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-green-400">📰</span>
+                            Telemetry
+                        </div>
+
+                        <div class="text-xs font-medium text-gray-500 px-2 mt-6 mb-1">Mail</div>
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-gray-400">📥</span>
+                            Threat Log
+                        </div>
+                        <div class="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-200/50 rounded-md text-sm text-gray-600 cursor-pointer mb-0.5">
+                            <span class="text-gray-400">📤</span>
+                            Neutralized
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="flex-1 flex flex-col bg-white">
+                    <!-- Header -->
+                    <div class="h-14 border-b border-gray-100 flex items-center justify-between px-6">
+                        <div class="flex items-center gap-2">
+                            <div class="w-5 h-5 rounded bg-red-100 flex items-center justify-center text-red-500 text-xs">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </div>
+                            <span class="font-semibold text-gray-800">Inbox</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <button class="flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded-full text-sm text-gray-600 hover:bg-gray-50 transition-colors">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                                Deploy Laser
+                            </button>
+                            <button class="p-1.5 text-gray-400 hover:text-gray-600">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Email List -->
+                    <div class="flex-1 overflow-y-auto mockup-scroll">
+                        <!-- Row 1 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Command Center A</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Drone swarm detected - Sector 4</div>
+                            <div class="w-24 flex justify-end">
+                                <span class="px-2 py-0.5 bg-red-100 flex items-center justify-center text-red-500</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">NATO Procurement</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Telemetric integration update</div>
+                            <div class="w-24 flex justify-end"></div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Joint Forces Command</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Near-zero cost engagement report</div>
+                            <div class="w-24 flex justify-end">
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded font-medium">Hiring</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Field Ops Beta</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Sensor calibration complete</div>
+                            <div class="w-24 flex justify-end"></div>
+                        </div>
+
+                        <!-- Row 5 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Defense Intel</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Autonomous target acquisition</div>
+                            <div class="w-24 flex justify-end">
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded font-medium">Hiring</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 6 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Logistics Command</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Engagement node scaling</div>
+                            <div class="w-24 flex justify-end">
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded font-medium">Hiring</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 7 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Strategic Reserve</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">New threat profile detected</div>
+                            <div class="w-24 flex justify-end">
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded font-medium">Hiring</span>
+                            </div>
+                        </div>
+
+                        <!-- Row 8 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Air Defense Net</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Battery level 99%</div>
+                            <div class="w-24 flex justify-end"></div>
+                        </div>
+                        
+                        <!-- Row 9 -->
+                        <div class="flex items-center px-6 py-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer group">
+                            <div class="w-1/4 flex items-center gap-3">
+                                <img src="https://placehold.co/32x32" alt="Avatar" class="w-6 h-6 rounded-full">
+                                <span class="text-sm font-medium text-gray-800 truncate">Operational Command</span>
+                            </div>
+                            <div class="flex-1 text-sm text-gray-600 truncate">Post-engagement analysis</div>
+                            <div class="w-24 flex justify-end"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
